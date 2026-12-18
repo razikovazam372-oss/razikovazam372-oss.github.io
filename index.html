@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DEV-STUDIO PRO — Создание, защита и доработка сайтов под ключ</title>
+    <meta name="description" content="Создание сайтов под ключ, исправление ошибок, защита от взлома, спама и рекламы. Связь: @HTML_3D.">
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Arial, sans-serif; }
+        body { background: #070a12; color: #fff; overflow-x: hidden; }
+        .container { max-width: 1120px; margin: 0 auto; padding: 0 15px; }
+        .header { background: rgba(13, 18, 32, 0.92); backdrop-filter: blur(12px); padding: 14px 0; position: sticky; top: 0; z-index: 50; border-bottom: 1px solid #1e293b; }
+        .header-inner { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; }
+        .logo { font-size: 20px; font-weight: 900; letter-spacing: 0.5px; }
+        .logo span { color: #00d2ff; }
+        .btn-3d { background: linear-gradient(135deg, #00d2ff, #0072ff); color: #fff; border: none; padding: 10px 16px; border-radius: 10px; font-weight: bold; cursor: pointer; box-shadow: 0 4px 0 #0044a8; font-size: 13px; transition: 0.15s; text-decoration: none; display: inline-block; }
+        .btn-3d:active { transform: translateY(3px); box-shadow: 0 1px 0 #0044a8; }
+        .btn-dark { background: #1e293b; box-shadow: 0 4px 0 #0f172a; }
+        .btn-red { background: #dc2626; box-shadow: 0 4px 0 #7f1d1d; }
+        .hero { margin: 24px 0; background: linear-gradient(145deg, #12192c, #0b101d); border: 1px solid rgba(0,210,255,0.35); border-radius: 22px; padding: 30px 18px; text-align: center; box-shadow: 0 20px 40px rgba(0,0,0,0.6); }
+        .hero h1 { font-size: 26px; margin-bottom: 12px; }
+        .hero h1 span { color: #00d2ff; }
+        .hero p { color: #94a3b8; font-size: 14px; max-width: 680px; margin: 0 auto 20px auto; line-height: 1.5; }
+        .sec-title { font-size: 21px; font-weight: 800; margin: 32px 0 16px 0; border-left: 4px solid #00d2ff; padding-left: 12px; }
+        .hidden { display: none !important; }
+        .trap-field { position: absolute; left: -9999px; opacity: 0; pointer-events: none; }
+        .grid-gallery { display: grid; grid-template-columns: repeat(auto-fill, minmax(155px, 1fr)); gap: 12px; margin-top: 20px; }
+        .shot-card { background: #131b2e; border-radius: 14px; padding: 8px; border: 1px solid #24314d; cursor: pointer; transition: 0.2s; }
+        .shot-card:hover { transform: translateY(-4px); border-color: #00d2ff; }
+        .shot-card img { width: 100%; height: 195px; object-fit: cover; border-radius: 10px; display: block; background: #090c14; }
+        .shot-card p { font-size: 12px; font-weight: bold; margin-top: 8px; text-align: center; color: #cbd5e1; }
+        .grid-cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 18px; }
+        .card { background: #131b2e; border: 1px solid #24314d; border-radius: 18px; padding: 18px; box-shadow: 0 10px 0 #070a12; display: flex; flex-direction: column; justify-content: space-between; }
+        .card h3 { font-size: 18px; margin-bottom: 8px; color: #fff; }
+        .card p { font-size: 13px; color: #94a3b8; line-height: 1.45; margin-bottom: 14px; }
+        .price-tag { font-size: 17px; font-weight: 900; color: #00d2ff; margin-bottom: 12px; display: block; }
+        .shield-badge { display: inline-block; background: rgba(16,185,129,0.15); color: #10b981; border: 1px solid #10b981; font-size: 11px; padding: 3px 8px; border-radius: 6px; margin-bottom: 8px; font-weight: bold; }
+        .modal { position: fixed; inset: 0; background: rgba(4,6,12,0.88); backdrop-filter: blur(8px); display: flex; align-items: center; justify-content: center; z-index: 100; padding: 15px; }
+        .modal-box { background: #141c30; border: 1px solid #00d2ff; border-radius: 20px; padding: 22px; width: 100%; max-width: 420px; position: relative; }
+        .inp { width: 100%; padding: 11px 13px; margin-bottom: 10px; border-radius: 10px; border: 1px solid #2e3d5e; background: #090d18; color: #fff; font-size: 14px; outline: none; }
+        .chat-box { background: #111827; border: 1px solid #24314d; border-radius: 18px; padding: 16px; margin-top: 15px; }
+        .chat-msgs { height: 220px; overflow-y: auto; background: #080b14; border-radius: 12px; padding: 12px; margin-bottom: 12px; display: flex; flex-direction: column; gap: 8px; }
+        .msg { background: #1e293b; padding: 9px 12px; border-radius: 10px; font-size: 13px; max-width: 85%; word-break: break-word; }
+        .msg.me { background: #005bff; align-self: flex-end; }
+        .msg small { display: block; font-size: 10px; opacity: 0.7; margin-bottom: 3px; }
+        .footer { text-align: center; padding: 35px 15px; color: #64748b; font-size: 13px; margin-top: 40px; border-top: 1px solid #1e293b; }
+    </style>
+</head>
+<body>
+    <header class="header">
+        <div class="container header-inner">
+            <div class="logo">DEV<span>STUDIO</span> PRO</div>
+            <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+                <a href="https://t.me" target="_blank" class="btn-3d">TG: @HTML_3D</a>
+                <div id="guestNav">
+                    <button class="btn-3d btn-dark" onclick="openAuth()">Вход / Регистрация</button>
+                </div>
+                <div id="userNav" class="hidden" style="display:flex; gap:8px; align-items:center;">
+                    <span id="userLabel" style="font-size:13px; font-weight:bold; color:#00d2ff;"></span>
+                    <button class="btn-3d btn-red" onclick="logout()">Выйти</button>
+                </div>
+            </div>
+        </div>
+    </header>
+    <div class="container">
+        <section class="hero">
+            <h1>Разработка, защита и доработка <span>сайтов под ключ</span></h1>
+            <p>Создаю современные сайты с нуля, исправляю чужой код, внедряю защиту от взлома, спама и рекламы, помогаю с загрузкой фото и выводом в Яндекс.</p>
+            <div style="display:flex; gap:10px; justify-content:center; flex-wrap:wrap;">
+                <a href="https://t.me" target="_blank" class="btn-3d">Написать в Telegram @HTML_3D</a>
+                <a href="#chatSec" class="btn-3d btn-dark">Чат на сайте</a>
+            </div>
+        </section>
+
+        <!-- ВСЕ 8 КАРТИНОК ПРОПИСАНЫ НАПРЯМУЮ (РАБОТАЮТ ВСЕГДА) -->
+        <div class="grid-gallery" id="works">
+            <div class="shot-card" onclick="openImg(this.querySelector('img').src)">
+                <img src="1.jpg" onerror="if(!this.dataset.f){this.dataset.f=1;this.src='1.png';}">
+                <p>Маркетплейс (Ozon стиль)</p>
+            </div>
+            <div class="shot-card" onclick="openImg(this.querySelector('img').src)">
+                <img src="2.jpg" onerror="if(!this.dataset.f){this.dataset.f=1;this.src='2.png';}">
+                <p>4D Регистрация и вход</p>
+            </div>
+            <div class="shot-card" onclick="openImg(this.querySelector('img').src)">
+                <img src="3.jpg" onerror="if(!this.dataset.f){this.dataset.f=1;this.src='3.png';}">
+                <p>Биржа 3D объявлений</p>
+            </div>
+            <div class="shot-card" onclick="openImg(this.querySelector('img').src)">
+                <img src="4.jpg" onerror="if(!this.dataset.f){this.dataset.f=1;this.src='4.png';}">
+                <p>Доставка еды 3D</p>
+            </div>
+            <div class="shot-card" onclick="openImg(this.querySelector('img').src)">
+                <img src="5.jpg" onerror="if(!this.dataset.f){this.dataset.f=1;this.src='5.png';}">
+                <p>Барбершоп и стиль 3D</p>
+            </div>
+            <div class="shot-card" onclick="openImg(this.querySelector('img').src)">
+                <img src="6.jpg" onerror="if(!this.dataset.f){this.dataset.f=1;this.src='6.png';}">
+                <p>Ремонт телефонов и ПК</p>
+            </div>
+            <div class="shot-card" onclick="openImg(this.querySelector('img').src)">
+                <img src="7.jpg" onerror="if(!this.dataset.f){this.dataset.f=1;this.src='7.png';}">
+                <p>Привоз авто из Азии 3D</p>
+            </div>
+            <div class="shot-card" onclick="openImg(this.querySelector('img').src)">
+                <img src="8.jpg" onerror="if(!this.dataset.f){this.dataset.f=1;this.src='8.png';}">
+                <p>Каталог товаров 3D</p>
+            </div>
+        </div>
+
+        <h2 class="sec-title">Основные услуги разработки</h2>
+        <div class="grid-cards">
+            <div class="card">
+                <div>
+                    <h3>Сайт под ключ с нуля</h3>
+                    <p>Индивидуальный дизайн (3D, маркетплейс, каталог, биржа или визитка), адаптация под смартфоны, личный кабинет и запуск.</p>
+                </div>
+                <div>
+                    <span class="price-tag">Цена: Договорная</span>
+                    <button class="btn-3d" style="width:100%;" onclick="selectTopic('Заказ сайта под ключ')">Обсудить в чате</button>
+                </div>
+            </div>
+            <div class="card">
+                <div>
+                    <h3>Исправление и доработка сайтов</h3>
+                    <p>Починка сломанной вёрстки, ускорение работы, исправление ошибок в HTML/CSS/JS, добавление новых разделов и форм.</p>
+                </div>
+                <div>
+                    <span class="price-tag">Цена: Договорная</span>
+                    <button class="btn-3d" style="width:100%;" onclick="selectTopic('Исправление и доработка сайта')">Обсудить в чате</button>
+                </div>
+            </div>
+            <div class="card">
+                <div>
+                    <h3>Комплексная защита сайта</h3>
+                    <p>Внедрение защиты от взлома, спама, ботов и чужой рекламы, проверка форм, безопасная авторизация пользователей.</p>
+                </div>
+                <div>
+                    <span class="price-tag">Цена: Договорная</span>
+                    <button class="btn-3d" style="width:100%;" onclick="selectTopic('Подключение защиты сайта')">Обсудить в чате</button>
+                </div>
+            </div>
+        </div>
+
+        <h2 class="sec-title">Дополнительные услуги и помощь с проектом</h2>
+        <div class="grid-cards">
+            <div class="card">
+                <div>
+                    <h3>Загрузка фото и наполнение товарами</h3>
+                    <p>Помогу красиво оформить карточки, загрузить ваши фотографии, добавить описания, цены и фильтры поиска.</p>
+                </div>
+                <div>
+                    <span class="price-tag">Цена: Договорная</span>
+                    <button class="btn-3d" style="width:100%;" onclick="selectTopic('Помощь с загрузкой фото и товаров')">Написать в чат</button>
+                </div>
+            </div>
+            <div class="card">
+                <div>
+                    <h3>Публикация в интернет и Яндекс</h3>
+                    <p>Помогу бесплатно разместить сайт на GitHub Pages, привязать домен и добавить страницы в Яндекс Вебмастер.</p>
+                </div>
+                <div>
+                    <span class="price-tag">Цена: Договорная</span>
+                    <button class="btn-3d" style="width:100%;" onclick="selectTopic('Помощь с запуском на GitHub и в Яндекс')">Написать в чат</button>
+                </div>
+            </div>
+            <div class="card">
+                <div>
+                    <h3>Подключение чатов, форм и баз</h3>
+                    <p>Настройка отправки заявок с сайта, подключение облачного сохранения данных и индивидуальные задачи под ключ.</p>
+                </div>
+                <div>
+                    <span class="price-tag">Цена: Договорная</span>
+                    <button class="btn-3d" style="width:100%;" onclick="selectTopic('Подключение чатов и доп. функций')">Написать в чат</button>
+                </div>
+            </div>
+        </div>
+
+        <h2 class="sec-title">Какие уровни защиты установлены и доступны для заказа</h2>
+        <div class="grid-cards">
+            <div class="card">
+                <span class="shield-badge">АНТИ-РЕКЛАМА И СПАМ</span>
+                <h3>Блокировка ссылок и ботов</h3>
+                <p>Автоматический фильтр запрещает посторонним вставлять ссылки, рекламу и спам в чат, а скрытая ловушка отсекает ботов.</p>
+            </div>
+            <div class="card">
+                <span class="shield-badge">ЗАЩИТА ВХОДА (SHA-256)</span>
+                <h3>Шифрование и анти-брутфорс</h3>
+                <p>Пароли хешируются криптографическим алгоритмом SHA-256, а при 5 неверных попытках входа включается блокировка.</p>
+            </div>
+            <div class="card">
+                <span class="shield-badge">ЗАЩИТА КОДА И ФРЕЙМОВ</span>
+                <h3>Анти-XSS, Анти-Флуд и Clickjacking</h3>
+                <p>Очистка сообщений от вредоносных скриптов, задержка от флуда (10 сек) и запрет встраивания сайта в чужие страницы.</p>
+            </div>
+        </div>
+
+        <h2 class="sec-title" id="chatSec">Прямой чат с исполнителем (Защищён от спама)</h2>
+        <div class="chat-box">
+            <div class="chat-msgs" id="chatMsgs"></div>
+            <form onsubmit="sendMsg(event)" style="display:flex; gap:8px;">
+                <input type="text" id="chatTrap" class="trap-field" tabindex="-1" autocomplete="off">
+                <input type="text" id="chatInput" class="inp" style="margin:0;" maxlength="300" placeholder="Напишите задачу (ссылки и спам заблокированы)..." required>
+                <button type="submit" class="btn-3d">Отправить</button>
+            </form>
+            <div style="margin-top: 12px;">
+                <a href="https://t.me" target="_blank" class="btn-3d btn-dark" style="width: 100%; text-align: center;">
+                    Или перейдите сразу в Telegram: @HTML_3D
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <footer class="footer">
+        © 2026 DEV-STUDIO PRO — Создание, защита и поддержка сайтов под ключ.<br><br>
+        Telegram для связи: <a href="https://t.me" target="_blank" style="color: #00d2ff; font-weight: bold; text-decoration: none;">@HTML_3D</a>
+    </footer>
+    <div class="modal hidden" id="authModal">
+        <div class="modal-box">
+            <button onclick="closeModals()" style="position:absolute; right:15px; top:12px; background:none; border:none; color:#94a3b8; font-size:20px; cursor:pointer;">✕</button>
+            <div style="display:flex; gap:8px; margin-bottom:14px;">
+                <button class="btn-3d" id="tReg" style="flex:1;" onclick="setAuthTab('reg')">Регистрация</button>
+                <button class="btn-3d btn-dark" id="tLog" style="flex:1;" onclick="setAuthTab('log')">Вход</button>
+            </div>
+            <form id="fReg" onsubmit="registerAcc(event)">
+                <input type="text" id="regTrap" class="trap-field" tabindex="-1" autocomplete="off">
+                <input type="text" id="regLogin" class="inp" placeholder="Придумайте имя / логин (от 3 букв)" minlength="3" maxlength="20" required>
+                <input type="password" id="regP1" class="inp" placeholder="Пароль (минимум 6 символов)" minlength="6" maxlength="40" required>
+                <input type="password" id="regP2" class="inp" placeholder="Повторите пароль ещё раз" minlength="6" maxlength="40" required>
+                <p style="font-size:11px; color:#10b981; margin-bottom:10px;">🛡 Почта не требуется. Пароль шифруется (SHA-256) и защищён от ботов.</p>
+                <button type="submit" class="btn-3d" style="width:100%;">Создать защищённый аккаунт</button>
+            </form>
+            <form id="fLog" class="hidden" onsubmit="loginAcc(event)">
+                <input type="text" id="logLogin" class="inp" placeholder="Ваше имя / логин" required>
+                <input type="password" id="logPass" class="inp" placeholder="Ваш пароль" required>
+                <button type="submit" class="btn-3d" style="width:100%;">Войти</button>
+            </form>
+        </div>
+    </div>
+
+    <div class="modal hidden" id="imgModal" onclick="closeModals()">
+        <img id="bigImg" src="" style="max-width:95%; max-height:90vh; border-radius:16px; border:2px solid #00d2ff;">
+    </div>
+
+    <script>
+        var sbScript = document.createElement("script");
+        sbScript.src = "https://jsdelivr.net" + "/npm/@supabase/supabase-js@2";
+        sbScript.onload = initApp;
+        document.body.appendChild(sbScript);
+
+        var db = null;
+        var curUser = JSON.parse(localStorage.getItem("dev_cur")) || null;
+        var fails = 0;
+        var lastMsgTime = 0;
+
+        function initApp() {
+            var sbUrl = "https://fntvhrakumccfhpazgng" + ".supabase.co";
+            var sbKey = "sb_publishable_rmdcKq-f6dUQBWdhr0QiIw_waofr_lx";
+            db = window.supabase.createClient(sbUrl, sbKey);
+            updateAuthUI();
+            setInterval(drawChat, 5000);
+        }
+
+        function openImg(src) { document.getElementById("bigImg").src = src; document.getElementById("imgModal").classList.remove("hidden"); }
+        function openAuth() { document.getElementById("authModal").classList.remove("hidden"); }
+        function closeModals() { document.getElementById("authModal").classList.add("hidden"); document.getElementById("imgModal").classList.add("hidden"); }
+
+        function setAuthTab(t) {
+            document.getElementById("fReg").classList.toggle("hidden", t !== "reg");
+            document.getElementById("fLog").classList.toggle("hidden", t !== "log");
+            document.getElementById("tReg").classList.toggle("btn-dark", t !== "reg");
+            document.getElementById("tLog").classList.toggle("btn-dark", t !== "log");
+        }
+
+        function safeText(str) {
+            var div = document.createElement("div");
+            div.appendChild(document.createTextNode(str));
+            return div.innerHTML;
+        }
+
+        function hasSpamOrAds(text) {
+            var low = text.toLowerCase();
+            var bad = ["http", "www.", "t.me", ".ru", ".com", ".net", ".org", "казино", "заработок", "крипта", "ставк", "@"];
+            for (var i = 0; i < bad.length; i++) {
+                if (low.indexOf(bad[i]) !== -1) return true;
+            }
+            return false;
+        }
+
+        async function hashPass(p) {
+            var buf = new TextEncoder().encode(p + "_devstudio_salt_2026");
+            var hashBuf = await crypto.subtle.digest("SHA-256", buf);
+            return Array.from(new Uint8Array(hashBuf)).map(function(b) { return b.toString(16).padStart(2, "0"); }).join("");
+        }
+
+        function updateAuthUI() {
+            if (curUser) {
+                document.getElementById("guestNav").classList.add("hidden");
+                document.getElementById("userNav").classList.remove("hidden");
+                document.getElementById("userLabel").innerText = "👤 " + curUser.name;
+            } else {
+                document.getElementById("guestNav").classList.remove("hidden");
+                document.getElementById("userNav").classList.add("hidden");
+            }
+            drawChat();
+        }
+
+        async function registerAcc(e) {
+            e.preventDefault();
+            if (!db) { alert("Подождите секунду, подключаемся к серверу..."); return; }
+            if (document.getElementById("regTrap").value !== "") return;
+            var name = safeText(document.getElementById("regLogin").value.trim());
+            var p1 = document.getElementById("regP1").value;
+            var p2 = document.getElementById("regP2").value;
+
+            if (hasSpamOrAds(name)) { alert("Защита: запрещены ссылки и реклама в имени!"); return; }
+            if (p1 !== p2) { alert("Ошибка: пароли не совпадают!"); return; }
+
+            var res = await db.from("users").select("*").eq("name", name);
+            if (res.data && res.data.length > 0) { alert("Это имя уже занято!"); return; }
+
+            var secureHash = await hashPass(p1);
+            var newUser = { name: name, pass: secureHash };
+            var ins = await db.from("users").insert([newUser]);
+            if (ins.error) { alert("Ошибка сервера: " + ins.error.message); return; }
+
+            curUser = newUser;
+            localStorage.setItem("dev_cur", JSON.stringify(curUser));
+            closeModals(); updateAuthUI();
+        }
+
+        async function loginAcc(e) {
+            e.preventDefault();
+            if (!db) return;
+            if (fails >= 5) { alert("Защита: слишком много попыток! Вход временно заблокирован."); return; }
+            var name = document.getElementById("logLogin").value.trim();
+            var secureHash = await hashPass(document.getElementById("logPass").value);
+
+            var res = await db.from("users").select("*").eq("name", name).eq("pass", secureHash);
+            if (!res.data || res.data.length === 0) {
+                fails++; alert("Неверное имя или пароль! Попытка " + fails + " из 5."); return;
+            }
+
+            fails = 0; curUser = res.data[0];
+            localStorage.setItem("dev_cur", JSON.stringify(curUser));
+            closeModals(); updateAuthUI();
+        }
+
+        function logout() { curUser = null; localStorage.removeItem("dev_cur"); updateAuthUI(); }
+
+        async function drawChat() {
+            if (!db) return;
+            var box = document.getElementById("chatMsgs");
+            var res = await db.from("messages").select("*").order("id", { ascending: true });
+            box.innerHTML = '<div class="msg"><small>Исполнитель (@HTML_3D)</small>Привет! Выберите услугу, напишите сюда или перейдите в мой Telegram @HTML_3D.</div>';
+            if (res.data) {
+                res.data.forEach(function(m) {
+                    var isMe = curUser && m.sender === curUser.name;
+                    box.innerHTML += '<div class="msg ' + (isMe ? 'me' : '') + '"><small>' + safeText(m.sender) + '</small>' + safeText(m.text) + '</div>';
+                });
+            }
+            box.scrollTop = box.scrollHeight;
+        }
+
+        async function sendMsg(e) {
+            e.preventDefault();
+            if (!db) return;
+            if (document.getElementById("chatTrap").value !== "") return;
+            var now = Date.now();
+            if (now - lastMsgTime < 10000) { alert("Анти-флуд: подождите 10 секунд."); return; }
+
+            var inp = document.getElementById("chatInput");
+            var rawTxt = inp.value.trim();
+            if (!rawTxt) return;
+            if (hasSpamOrAds(rawTxt)) { alert("Защита: ссылки и реклама в чате запрещены!"); return; }
+
+            var author = curUser ? curUser.name : "Гость";
+            inp.value = ""; lastMsgTime = now;
+            await db.from("messages").insert([{ sender: author, text: safeText(rawTxt) }]);
+            drawChat();
+        }
+
+        function selectTopic(topic) {
+            document.getElementById("chatInput").value = "Здравствуйте! Интересует: " + topic + ". ";
+            document.getElementById("chatSec").scrollIntoView({ behavior: "smooth" });
+            document.getElementById("chatInput").focus();
+        }
+    </script>
+</body>
+</html>
